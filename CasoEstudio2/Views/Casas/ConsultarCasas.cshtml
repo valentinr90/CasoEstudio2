@@ -1,0 +1,64 @@
+﻿@model IEnumerable<CasoEstudio2.Models.CasasModel>
+
+@{
+    ViewData["Title"] = "Consulta de casas";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Consulta de casas</h2>
+    <p class="text-muted">
+        Listado de casas con precios entre ₡115.000 y ₡180.000.
+    </p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Precio mensual</th>
+                        <th>Usuario</th>
+                        <th>Estado</th>
+                        <th>Fecha de alquiler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var casa in Model)
+                    {
+                        <tr>
+                            <td>@casa.DescripcionCasa</td>
+
+                            <td>₡@casa.PrecioCasa.ToString("N2")</td>
+
+                            <td>@(casa.UsuarioAlquiler ?? "-")</td>
+
+                            <td>
+                                @if (casa.Estado == "Disponible")
+                                {
+                                    <span class="badge bg-success">
+                                        Disponible
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Reservada
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @(casa.FechaAlquiler?.ToString("dd/MM/yyyy") ?? "-")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
