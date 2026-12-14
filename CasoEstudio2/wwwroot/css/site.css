@@ -29,3 +29,14 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* Pantalla de bienvenida */
+
+.icono-bienvenida {
+    font-size: 65px;
+}
+
+.imagen-bienvenida {
+    width: 850px;
+    max-height: 380px;
+    object-fit: cover;
+}

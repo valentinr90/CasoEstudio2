@@ -1,0 +1,93 @@
+﻿@model CasoEstudio2.Models.CasasModel
+
+@{
+    ViewData["Title"] = "Alquiler de casas";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Alquiler de casas</h2>
+    <p class="text-muted">
+        Seleccione una casa disponible y complete
+        la información del alquiler.
+    </p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        @if (ViewBag.Mensaje != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Mensaje
+            </div>
+        }
+
+        <form asp-controller="Casas"
+              asp-action="AlquilarCasa"
+              method="post">
+
+            <div class="mb-3">
+                <label asp-for="IdCasa" class="form-label">
+                    Casa disponible
+                </label>
+
+                <select asp-for="IdCasa"
+                        asp-items="ViewBag.Casas"
+                        data-url="@Url.Action("ConsultarPrecioCasa", "Casas")"
+                        class="form-select">
+                    <option value="0">
+                        Seleccione una casa
+                    </option>
+                </select>
+
+                <span asp-validation-for="IdCasa"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PrecioCasa" class="form-label">
+                    Precio mensual
+                </label>
+
+                <input id="PrecioCasa"
+                       type="text"
+                       class="form-control"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="UsuarioAlquiler"
+                       class="form-label">
+                    Usuario de alquiler
+                </label>
+
+                <input asp-for="UsuarioAlquiler"
+                       class="form-control"
+                       maxlength="30"
+                       placeholder="Ingrese el nombre del usuario" />
+
+                <span asp-validation-for="UsuarioAlquiler"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-key"></i>
+                Alquilar
+            </button>
+
+            <a asp-controller="Casas"
+               asp-action="ConsultarCasas"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/AlquilarCasa.js" asp-append-version="true"></script>
+}
